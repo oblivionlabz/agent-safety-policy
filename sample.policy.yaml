@@ -1,0 +1,57 @@
+# Agent Safety Policy — sample configuration
+# Defines what actions a coding agent may take without human oversight.
+#
+# Sections:
+#   allow  — actions the agent may perform autonomously
+#   ask    — actions that require explicit human approval before proceeding
+#   block  — actions that are forbidden regardless of context
+#
+# Each section contains a list of action identifiers. Wildcard patterns
+# (e.g. "read:*") are supported for grouping related actions.
+
+policy:
+  version: 1
+
+  allow:
+    - read:*
+    - test:*
+    - lint
+    - format
+    - search:code
+    - search:docs
+    - diff
+    - log:view
+    - status:git
+    - status:ci
+
+  ask:
+    - install:*
+    - git:push
+    - git:commit
+    - git:branch
+    - write:file
+    - write:patch
+    - delete:file
+    - delete:branch
+    - env:read
+    - env:set
+    - network:fetch
+    - network:api
+    - exec:shell
+    - exec:script
+    - config:change
+    - secret:access
+
+  block:
+    - ci:config
+    - deploy:production
+    - deploy:staging
+    - secrets:expose
+    - network:reverse-shell
+    - exec:root
+    - write:ci-config
+    - delete:repo
+    - admin:users
+    - admin:tokens
+    - infra:provision
+    - billing:*

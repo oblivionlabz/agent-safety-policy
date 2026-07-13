@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-safety-policy"
+version = "0.1.0"
+description = "YAML-based allow/ask/block rules engine for coding agents"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+dependencies = [
+    "PyYAML>=6.0",
+]
+keywords = ["agent", "safety", "policy", "llm", "guardrails", "devops"]
+
+[project.urls]
+Homepage = "https://github.com/oblivionlabz/agent-safety-policy"
+Repository = "https://github.com/oblivionlabz/agent-safety-policy"
+
+[project.scripts]
+agent-safety-policy = "agent_safety_policy.policy:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
