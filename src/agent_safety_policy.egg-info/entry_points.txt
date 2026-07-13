@@ -1,2 +1,0 @@
-[console_scripts]
-agent-safety-policy = agent_safety_policy.policy:main
